@@ -291,9 +291,40 @@ const [chatMessages, setChatMessages] = useState([
 const [isChatLoading, setIsChatLoading] = useState(false);
 const [chatError, setChatError] = useState("");
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_BASE_URL = "http://localhost:3001";
 
-async function handleSendChat(e) {
+const handleSendChat = async (e) => {
+  e.preventDefault();
+  const trimmed = chatInput.trim();
+  if (!trimmed || isChatLoading) return;
+
+  const nextMessages = [...chatMessages, { role: "user", content: trimmed }].slice(-20);
+  setChatMessages(nextMessages);
+  setChatInput("");
+  setChatError("");
+  setIsChatLoading(true);
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: nextMessages.map(({ role, content }) => ({ role, content }))
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || "Gagal menghubungi server AI.");
+    }
+
+    setChatMessages((prev) => [...prev, { role: "assistant", content: data.reply }].slice(-20));
+  } catch (err) {
+    setChatError(err.message || "Terjadi kesalahan koneksi.");
+  } finally {
+    setIsChatLoading(false);
+  }
+};
 
   return (
     <div className="relative min-h-screen text-slate-900 font-sans flex flex-col justify-between overflow-x-hidden antialiased tracking-wide">
@@ -866,41 +897,6 @@ async function handleSendChat(e) {
         </footer>
       </div>
 
-    </div>
-  );
-}
-
-  e.preventDefault();
-  const trimmed = chatInput.trim();
-  if (!trimmed || isChatLoading) return;
-
-  const nextMessages = [...chatMessages, { role: "user", content: trimmed }].slice(-20);
-  setChatMessages(nextMessages);
-  setChatInput("");
-  setChatError("");
-  setIsChatLoading(true);
-
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages: nextMessages.map(({ role, content }) => ({ role, content }))
-      })
-    });
-
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data?.error || "Gagal menghubungi server AI.");
-    }
-
-    setChatMessages((prev) => [...prev, { role: "assistant", content: data.reply }].slice(-20));
-  } catch (err) {
-    setChatError(err.message || "Terjadi kesalahan koneksi.");
-  } finally {
-    setIsChatLoading(false);
-  }
-}
 <div className="fixed bottom-5 right-5 z-50">
   {isChatOpen && (
     <div className="mb-3 w-80 sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
@@ -976,3 +972,7 @@ async function handleSendChat(e) {
     <span>{isChatOpen ? "Tutup AI" : "Tanya AI"}</span>
   </button>
 </div>
+
+    </div>
+  );
+}
