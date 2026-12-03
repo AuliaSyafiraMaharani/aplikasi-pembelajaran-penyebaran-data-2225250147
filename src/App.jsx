@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { BookOpen, Calculator, Award, ChevronRight, RefreshCw, ArrowRight, User, Play, Sparkles, CheckCircle, XCircle, FileText, HelpCircle, Volume2, VolumeX, ThumbsUp, Palette } from 'lucide-react';
 // Import file audio lokal dari folder src/assets/instrumen-belajar.mp3
 import musicFile from './assets/instrumen-belajar.mp3';
@@ -123,7 +123,7 @@ export default function App() {
       id: 2,
       indicator: "Pengertian Jangkauan Interkuartil",
       question: "Jangkauan Interkuartil (QR) dihitung dengan rumus...",
-      options: ["Q3 - Q1", "Q3 + Q1", "½ (Q3 - Q1)", "Q2 - Q1"],
+      options: ["Q3 - Q1", "Q3 + Q1", "Â½ (Q3 - Q1)", "Q2 - Q1"],
       answer: 0,
       explanation: "Jangkauan interkuartil (QR) dirumuskan sebagai selisih antara kuartil atas (Q3) dan kuartil bawah (Q1)."
     },
@@ -133,7 +133,7 @@ export default function App() {
       question: "Jika jangkauan interkuartil suatu data adalah 12, berapakah simpangan kuartilnya?",
       options: ["24", "12", "6", "4"],
       answer: 2,
-      explanation: "Simpangan kuartil adalah setengah dari jangkauan interkuartil, yaitu Qd = ½ × 12 = 6."
+      explanation: "Simpangan kuartil adalah setengah dari jangkauan interkuartil, yaitu Qd = Â½ Ã— 12 = 6."
     },
     {
       id: 4,
@@ -177,7 +177,7 @@ export default function App() {
       question: "Suatu data memiliki Q1 = 10 dan Q3 = 26. Berapakah Simpangan Kuartil (Qd) data tersebut?",
       options: ["8", "16", "32", "18"],
       answer: 0,
-      explanation: "Qd = ½ (Q3 - Q1) = ½ (26 - 10) = ½ (16) = 8."
+      explanation: "Qd = Â½ (Q3 - Q1) = Â½ (26 - 10) = Â½ (16) = 8."
     },
     {
       id: 4,
@@ -193,7 +193,7 @@ export default function App() {
       question: "Diketahui Qd = 4 dan Q1 = 7. Berapakah nilai Kuartil Atas (Q3)?",
       options: ["11", "15", "21", "25"],
       answer: 1,
-      explanation: "Qd = ½(Q3 - Q1) => 4 = ½(Q3 - 7) => 8 = Q3 - 7 => Q3 = 15."
+      explanation: "Qd = Â½(Q3 - Q1) => 4 = Â½(Q3 - 7) => 8 = Q3 - 7 => Q3 = 15."
     }
   ];
 
@@ -221,7 +221,7 @@ export default function App() {
       question: "Jika Jangkauan Interkuartil suatu data ujian adalah 16, berapakah Simpangan Kuartil data tersebut?",
       options: ["4", "8", "16", "32"],
       answer: 1,
-      explanation: "Simpangan kuartil Qd = ½ × QR = ½ × 16 = 8."
+      explanation: "Simpangan kuartil Qd = Â½ Ã— QR = Â½ Ã— 16 = 8."
     },
     {
       id: 4,
@@ -235,9 +235,9 @@ export default function App() {
       id: 5,
       indicator: "Pemahaman Rumus Akhir",
       question: "Manakah pernyataan yang BENAR mengenai hubungan Q1, Q3, QR, dan Qd?",
-      options: ["QR = 2 × Qd", "Qd = QR", "QR = Qd - Q1", "Qd = Q3 + Q1"],
+      options: ["QR = 2 Ã— Qd", "Qd = QR", "QR = Qd - Q1", "Qd = Q3 + Q1"],
       answer: 0,
-      explanation: "Karena Qd = ½ QR, maka Jangkauan Interkuartil (QR) sama dengan 2 kali Simpangan Kuartil (2 × Qd)."
+      explanation: "Karena Qd = Â½ QR, maka Jangkauan Interkuartil (QR) sama dengan 2 kali Simpangan Kuartil (2 Ã— Qd)."
     }
   ];
 
@@ -291,7 +291,7 @@ const [chatMessages, setChatMessages] = useState([
 const [isChatLoading, setIsChatLoading] = useState(false);
 const [chatError, setChatError] = useState("");
 
-const API_BASE_URL = "http://localhost:3001";
+const API_BASE_URL = "";
 
 const handleSendChat = async (e) => {
   e.preventDefault();
@@ -345,7 +345,7 @@ const handleSendChat = async (e) => {
           className="fixed z-50 text-4xl pointer-events-none animate-bounce duration-1000"
           style={{ left: `${item.left}%`, bottom: '20%' }}
         >
-          {item.type === 'star' ? '⭐✨' : '👍🔥'}
+          {item.type === 'star' ? 'â­âœ¨' : 'ðŸ‘ðŸ”¥'}
         </div>
       ))}
 
@@ -360,7 +360,7 @@ const handleSendChat = async (e) => {
             style={{ borderColor: currentTheme.secondary, color: currentTheme.primary }}
             title="Efek Bintang Jatuh"
           >
-            ⭐
+            â­
           </button>
           <button 
             onClick={() => triggerEffect('thumb')}
@@ -368,7 +368,7 @@ const handleSendChat = async (e) => {
             style={{ borderColor: currentTheme.secondary, color: currentTheme.primary }}
             title="Efek Jempol Terbang"
           >
-            👍
+            ðŸ‘
           </button>
           <button 
             onClick={cycleTheme}
@@ -385,7 +385,7 @@ const handleSendChat = async (e) => {
             title="Nyalakan/Matikan Musik"
           >
             {isPlayingMusic ? <Volume2 size={18} className="text-blue-700 animate-pulse" /> : <VolumeX size={18} className="text-slate-400" />}
-            <span>{isPlayingMusic ? 'Musik Nyala 🎶' : 'Musik Mati 🔇'}</span>
+            <span>{isPlayingMusic ? 'Musik Nyala ðŸŽ¶' : 'Musik Mati ðŸ”‡'}</span>
           </button>
         </div>
 
@@ -394,7 +394,7 @@ const handleSendChat = async (e) => {
             <div className="max-w-md w-full rounded-3xl shadow-2xl p-8 border-4 text-center space-y-5 relative overflow-hidden backdrop-blur-sm transition-colors duration-500" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
               
               <div className="relative w-24 h-24 mx-auto mt-2 flex items-center justify-center rounded-full shadow-inner border-4 bg-gradient-to-tr from-purple-200 to-indigo-200" style={{ borderColor: currentTheme.secondary }}>
-                <span className="text-5xl animate-bounce drop-shadow-md">🧑‍🎓</span>
+                <span className="text-5xl animate-bounce drop-shadow-md">ðŸ§‘â€ðŸŽ“</span>
               </div>
 
               <div>
@@ -458,7 +458,7 @@ const handleSendChat = async (e) => {
                 <div>
                   <button onClick={() => setPage('home')} className="text-left hover:opacity-90 transition">
                     <h1 className="text-lg font-black tracking-wide text-white">STATMAGIC</h1>
-                    <p className="text-xs text-indigo-200 font-bold">Halo, {studentName} ✨</p>
+                    <p className="text-xs text-indigo-200 font-bold">Halo, {studentName} âœ¨</p>
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-white/15 backdrop-blur-sm shadow-sm">
@@ -479,10 +479,10 @@ const handleSendChat = async (e) => {
                   {/* KOTAK SELAMAT DATANG (HANYA NAMA) */}
                   <div className="p-6 rounded-3xl shadow-lg text-slate-900 flex flex-col md:flex-row items-center justify-between gap-4 border-2 transition-colors duration-500" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
                     <div>
-                      <h2 className="text-2xl font-black mb-1" style={{ color: currentTheme.primary }}>Selamat Datang, {studentName}! 👋</h2>
+                      <h2 className="text-2xl font-black mb-1" style={{ color: currentTheme.primary }}>Selamat Datang, {studentName}! ðŸ‘‹</h2>
                       <p className="text-slate-700 text-sm font-semibold">Ikuti tahapan belajar di bawah ini secara berurutan untuk hasil yang maksimal.</p>
                     </div>
-                    <span className="text-5xl animate-pulse p-3 rounded-2xl shadow-inner border-2 bg-gradient-to-tr from-purple-200 to-indigo-200" style={{ borderColor: currentTheme.secondary }}>🧑‍🎓</span>
+                    <span className="text-5xl animate-pulse p-3 rounded-2xl shadow-inner border-2 bg-gradient-to-tr from-purple-200 to-indigo-200" style={{ borderColor: currentTheme.secondary }}>ðŸ§‘â€ðŸŽ“</span>
                   </div>
 
                   {/* KOTAK MENU UTAMA (DIPISAH: PRETEST, MATERI, KALKULATOR, LATIHAN, POSTTEST) */}
@@ -540,15 +540,15 @@ const handleSendChat = async (e) => {
                 <div className="p-6 rounded-3xl shadow-lg border-2 space-y-6" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
                   <div className="flex justify-between items-center">
                     <div>
-                      <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>Pre-Test (Tes Awal) - Mode Fokus 🎧</h2>
+                      <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>Pre-Test (Tes Awal) - Mode Fokus ðŸŽ§</h2>
                       <p className="text-xs text-slate-600 font-medium">Musik dimatikan otomatis agar kamu bisa konsentrasi penuh.</p>
                     </div>
-                    <button onClick={() => setPage('materi')} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Lanjut ke Materi →</button>
+                    <button onClick={() => setPage('materi')} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Lanjut ke Materi â†’</button>
                   </div>
 
                   {pretestQuestions.map((q, idx) => (
                     <div key={q.id} className="p-4 rounded-2xl border-2 space-y-3 bg-white shadow-sm" style={{ borderColor: currentTheme.secondary }}>
-                      <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full inline-block" style={{ backgroundColor: currentTheme.secondary }}>Soal Pre-Test {idx + 1} • {q.indicator}</span>
+                      <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full inline-block" style={{ backgroundColor: currentTheme.secondary }}>Soal Pre-Test {idx + 1} â€¢ {q.indicator}</span>
                       <p className="font-bold text-slate-900 text-sm">{q.question}</p>
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => (
@@ -562,7 +562,7 @@ const handleSendChat = async (e) => {
                   ))}
 
                   <div className="flex justify-between items-center pt-4 border-t">
-                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Menu Utama</button>
+                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Menu Utama</button>
                     {!preSubmitted ? (
                       <button onClick={() => handleCheckQuiz('pre')} className="text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Kirim Pre-Test</button>
                     ) : (
@@ -578,10 +578,10 @@ const handleSendChat = async (e) => {
                   <div className="p-6 rounded-3xl shadow-lg border-2 space-y-6 text-slate-900" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
                     <div className="flex justify-between items-center border-b pb-4">
                       <div>
-                        <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>📖 Modul Materi: Jangkauan & Simpangan Kuartil</h2>
+                        <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>ðŸ“– Modul Materi: Jangkauan & Simpangan Kuartil</h2>
                         <p className="text-xs font-semibold text-slate-600 mt-0.5">Ukuran Penyebaran Data Berdasarkan Kuartil</p>
                       </div>
-                      <button onClick={() => { setCalcTab('panduan'); setPage('kalkulator'); }} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Buka Kalkulator →</button>
+                      <button onClick={() => { setCalcTab('panduan'); setPage('kalkulator'); }} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Buka Kalkulator â†’</button>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-white border-2 border-indigo-100 shadow-sm space-y-2">
@@ -590,9 +590,9 @@ const handleSendChat = async (e) => {
                       </h3>
                       <p className="text-xs text-slate-700 leading-relaxed font-medium">
                         Sebelum menghitung sebaran kuartil, data harus diurutkan terlebih dahulu dari terkecil ke terbesar. Kuartil membagi data menjadi 4 bagian yang sama besar, yaitu:
-                        <br/>• <strong>Q1 (Kuartil Bawah)</strong>
-                        <br/>• <strong>Q2 (Kuartil Tengah / Median)</strong>
-                        <br/>• <strong>Q3 (Kuartil Atas)</strong>
+                        <br/>â€¢ <strong>Q1 (Kuartil Bawah)</strong>
+                        <br/>â€¢ <strong>Q2 (Kuartil Tengah / Median)</strong>
+                        <br/>â€¢ <strong>Q3 (Kuartil Atas)</strong>
                       </p>
                     </div>
 
@@ -623,18 +623,18 @@ const handleSendChat = async (e) => {
                         Simpangan kuartil adalah setengah dari jangkauan interkuartil. Ukuran ini menunjukkan sebaran data di sekitar median.
                       </p>
                       <div className="p-3 rounded-xl text-white font-mono text-xs font-bold text-center tracking-wider shadow-inner" style={{ backgroundColor: currentTheme.secondary }}>
-                        Rumus: Qd = ½ (Q3 - Q1) &nbsp; atau &nbsp; Qd = ½ QR
+                        Rumus: Qd = Â½ (Q3 - Q1) &nbsp; atau &nbsp; Qd = Â½ QR
                       </div>
                       <div className="text-xs bg-slate-50 p-3 rounded-xl border space-y-1">
                         <p className="font-bold text-slate-800">Contoh Soal:</p>
                         <p className="text-slate-600">Jika diketahui Jangkauan Interkuartil (QR) adalah 10, berapakah simpangan kuartilnya?</p>
-                        <p className="text-indigo-900 font-semibold pt-1">Penyelesaian: Qd = ½ × 10 = 5.</p>
+                        <p className="text-indigo-900 font-semibold pt-1">Penyelesaian: Qd = Â½ Ã— 10 = 5.</p>
                       </div>
                     </div>
 
                     <div className="flex justify-between pt-4 border-t">
-                      <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Menu Utama</button>
-                      <button onClick={() => { setCalcTab('panduan'); setPage('kalkulator'); }} className="text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Lanjut ke Kalkulator →</button>
+                      <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Menu Utama</button>
+                      <button onClick={() => { setCalcTab('panduan'); setPage('kalkulator'); }} className="text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Lanjut ke Kalkulator â†’</button>
                     </div>
                   </div>
                 </div>
@@ -646,7 +646,7 @@ const handleSendChat = async (e) => {
                   
                   <div className="flex justify-between items-center border-b pb-4">
                     <div>
-                      <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>🧮 Menu Kalkulator & Panduan Kuartil</h2>
+                      <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>ðŸ§® Menu Kalkulator & Panduan Kuartil</h2>
                       <p className="text-xs text-slate-600 font-medium">Pilih tab panduan atau gunakan alat hitung kuartil otomatis.</p>
                     </div>
                     <div className="flex gap-2 bg-white p-1 rounded-xl shadow-inner border">
@@ -679,7 +679,7 @@ const handleSendChat = async (e) => {
                       </div>
 
                       <div className="p-4 rounded-2xl border-2 space-y-2 bg-white shadow-sm" style={{ borderColor: currentTheme.secondary }}>
-                        <h3 className="font-extrabold text-sm" style={{ color: currentTheme.primary }}>📌 Langkah-Langkah Penggunaan:</h3>
+                        <h3 className="font-extrabold text-sm" style={{ color: currentTheme.primary }}>ðŸ“Œ Langkah-Langkah Penggunaan:</h3>
                         <ol className="list-decimal list-inside space-y-1 font-semibold">
                           <li>Klik tab <strong>Kalkulator Hitung</strong> di atas.</li>
                           <li>Masukkan data angka pada kolom input dengan **dipisahkan tanda koma (`,`)**, contoh: <code className="bg-indigo-50 px-1.5 py-0.5 rounded font-bold text-indigo-900">4, 5, 6, 6, 7, 7, 8, 8, 9, 10</code>.</li>
@@ -690,7 +690,7 @@ const handleSendChat = async (e) => {
 
                       <div className="pt-4 flex justify-end">
                         <button onClick={() => setCalcTab('hitung')} className="text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>
-                          Mulai Gunakan Kalkulator →
+                          Mulai Gunakan Kalkulator â†’
                         </button>
                       </div>
                     </div>
@@ -743,8 +743,8 @@ const handleSendChat = async (e) => {
                   )}
 
                   <div className="pt-4 flex justify-between border-t">
-                    <button onClick={() => setPage('materi')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Kembali ke Materi</button>
-                    <button onClick={() => setPage('latihan')} className="text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Lanjut Latihan Soal →</button>
+                    <button onClick={() => setPage('materi')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Kembali ke Materi</button>
+                    <button onClick={() => setPage('latihan')} className="text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Lanjut Latihan Soal â†’</button>
                   </div>
                 </div>
               )}
@@ -753,13 +753,13 @@ const handleSendChat = async (e) => {
               {page === 'latihan' && (
                 <div className="p-6 rounded-3xl shadow-lg border-2 space-y-6" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
                   <div className="flex justify-between items-center">
-                    <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>Latihan Soal (5 Soal) - Mode Fokus 🎧</h2>
-                    <button onClick={() => setPage('posttest')} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Lanjut Post-Test →</button>
+                    <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>Latihan Soal (5 Soal) - Mode Fokus ðŸŽ§</h2>
+                    <button onClick={() => setPage('posttest')} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>Lanjut Post-Test â†’</button>
                   </div>
                   
                   {latihanQuestions.map((q, idx) => (
                     <div key={q.id} className="p-4 rounded-2xl border-2 space-y-3 bg-white shadow-sm" style={{ borderColor: currentTheme.secondary }}>
-                      <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full inline-block shadow-sm" style={{ backgroundColor: currentTheme.secondary }}>Soal Latihan {idx + 1} • {q.indicator}</span>
+                      <span className="text-xs font-extrabold text-white px-3 py-1 rounded-full inline-block shadow-sm" style={{ backgroundColor: currentTheme.secondary }}>Soal Latihan {idx + 1} â€¢ {q.indicator}</span>
                       <p className="font-bold text-slate-900 text-sm">{q.question}</p>
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => (
@@ -773,7 +773,7 @@ const handleSendChat = async (e) => {
                   ))}
 
                   <div className="flex justify-between items-center pt-4 border-t">
-                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Menu Utama</button>
+                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Menu Utama</button>
                     {!latSubmitted ? (
                       <button onClick={() => handleCheckQuiz('lat')} className="text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Kirim Latihan</button>
                     ) : (
@@ -788,19 +788,19 @@ const handleSendChat = async (e) => {
                 <div className="p-6 rounded-3xl shadow-lg border-2 space-y-6" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
                   <div className="flex justify-between items-center">
                     <div>
-                      <h2 className="text-2xl font-black text-slate-900">Post-Test & Evaluasi - Mode Fokus 🎧</h2>
+                      <h2 className="text-2xl font-black text-slate-900">Post-Test & Evaluasi - Mode Fokus ðŸŽ§</h2>
                       <p className="text-xs text-slate-600 font-medium">Kerjakan soal akhir tanpa gangguan musik.</p>
                     </div>
                     {postSubmitted && (
                       <button onClick={() => setPage('evaluasi')} className="text-xs font-bold px-4 py-2.5 rounded-xl text-white shadow-md flex items-center gap-1 transition hover:opacity-95" style={{ backgroundColor: currentTheme.secondary }}>
-                        <FileText size={14} /> Lihat Preview Evaluasi Lengkap →
+                        <FileText size={14} /> Lihat Preview Evaluasi Lengkap â†’
                       </button>
                     )}
                   </div>
 
                   {posttestQuestions.map((q, idx) => (
                     <div key={q.id} className="p-4 rounded-2xl border-2 space-y-3 bg-white border-slate-200 shadow-sm">
-                      <span className="text-xs font-extrabold px-3 py-1 rounded-full inline-block text-white shadow-sm" style={{ backgroundColor: currentTheme.primary }}>Post-Test Soal {idx + 1} • {q.indicator}</span>
+                      <span className="text-xs font-extrabold px-3 py-1 rounded-full inline-block text-white shadow-sm" style={{ backgroundColor: currentTheme.primary }}>Post-Test Soal {idx + 1} â€¢ {q.indicator}</span>
                       <p className="font-bold text-slate-900 text-sm">{q.question}</p>
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => (
@@ -814,7 +814,7 @@ const handleSendChat = async (e) => {
                   ))}
 
                   <div className="flex justify-between items-center pt-4 border-t">
-                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Menu Utama</button>
+                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Menu Utama</button>
                     {!postSubmitted ? (
                       <button onClick={() => handleCheckQuiz('post')} className="text-white px-6 py-3 rounded-xl font-bold text-sm shadow-md transition hover:opacity-95" style={{ backgroundColor: '#10B981' }}>Kirim Post-Test & Evaluasi</button>
                     ) : (
@@ -835,7 +835,7 @@ const handleSendChat = async (e) => {
                       <h2 className="text-2xl font-black" style={{ color: currentTheme.primary }}>Preview Evaluasi Pengerjaan Soal</h2>
                       <p className="text-xs text-slate-600 font-medium">Hasil analisis jawaban untuk siswa: <span className="font-bold text-slate-900">{studentName} ({studentClass})</span></p>
                     </div>
-                    <button onClick={() => setPage('posttest')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">← Kembali ke Post-Test</button>
+                    <button onClick={() => setPage('posttest')} className="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm">â† Kembali ke Post-Test</button>
                   </div>
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
@@ -866,7 +866,7 @@ const handleSendChat = async (e) => {
                         
                         <div key={q.id} className={`p-4 rounded-2xl border-2 space-y-2 shadow-sm ${isCorrect ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'}`}>
                           <div className="flex justify-between items-center">
-                            <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-white border shadow-sm">Soal {idx + 1} • {q.indicator}</span>
+                            <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-white border shadow-sm">Soal {idx + 1} â€¢ {q.indicator}</span>
                             <span className={`text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1 shadow-sm ${isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}`}>
                               {isCorrect ? <CheckCircle size={14} /> : <XCircle size={14} />} {isCorrect ? 'Jawaban Benar' : 'Jawaban Kurang Tepat'}
                             </span>
@@ -882,7 +882,7 @@ const handleSendChat = async (e) => {
                   </div>
 
                   <div className="pt-4 flex justify-between border-t">
-                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm hover:bg-slate-300">← Kembali ke Menu Utama</button>
+                    <button onClick={() => setPage('home')} className="bg-slate-200 text-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm hover:bg-slate-300">â† Kembali ke Menu Utama</button>
                     <button onClick={() => { setPage('welcome'); setStudentName(''); setStudentClass(''); }} className="text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md transition hover:opacity-95" style={{ backgroundColor: currentTheme.primary }}>Selesai & Keluar</button>
                   </div>
                 </div>
@@ -893,7 +893,7 @@ const handleSendChat = async (e) => {
         )}
 
         <footer className="relative z-10 text-center py-4 text-xs font-bold text-white border-t mt-8 shadow-inner transition-colors duration-500" style={{ backgroundColor: currentTheme.primary }}>
-          STATMAGIC • Media Pembelajaran Matematika (Jangkauan & Simpangan Kuartil)
+          STATMAGIC â€¢ Media Pembelajaran Matematika (Jangkauan & Simpangan Kuartil)
         </footer>
       </div>
 
@@ -911,7 +911,7 @@ const handleSendChat = async (e) => {
           className="text-white/90 hover:text-white text-base leading-none px-1"
           aria-label="Tutup chat"
         >
-          ✕
+          âœ•
         </button>
       </div>
 
@@ -976,3 +976,5 @@ const handleSendChat = async (e) => {
     </div>
   );
 }
+
+
