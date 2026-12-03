@@ -54,3 +54,48 @@ th, td {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+/* Tampilan percakapan STATMAGIC */
+.assistant-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Pesan pengguna di sebelah kanan */
+.assistant-chat .assistant-message.assistant-user {
+  align-self: flex-end;
+  margin-left: auto;
+  background: #7541b8 !important;
+  color: #ffffff !important;
+  text-align: left;
+  border-radius: 16px 16px 4px 16px;
+  max-width: 80%;
+  padding: 12px 16px;
+}
+
+/* Pesan AI di sebelah kiri */
+.assistant-chat .assistant-message.assistant-bot {
+  align-self: flex-start;
+  margin-right: auto;
+  background: #f0e9fc !important;
+  color: #514366 !important;
+  text-align: left;
+  border-radius: 16px 16px 16px 4px;
+  max-width: 85%;
+  padding: 12px 16px;
+}
+
+/* Isi teks pesan */
+.assistant-chat .assistant-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Indikator AI sedang berpikir */
+.assistant-chat .thinking,
+.assistant-chat .typing-indicator {
+  align-self: flex-start;
+  text-align: left;
+  color: #514366;
+}
