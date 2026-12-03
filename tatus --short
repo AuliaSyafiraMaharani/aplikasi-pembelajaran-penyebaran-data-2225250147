@@ -1,0 +1,8 @@
+* [33mb72610c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Add PWA support
+* [33m09acc9c[m Upload project STATMAGIC
+* [33mb5f8bd2[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat: add serverless /api/chat for vercel
+* [33mfea6b8a[m feat: add chat UI and CORS support
+* [33m760e4ce[m feat: add backend server with RMT and cognitive load prompt
+* [33m27e4fb5[m chore: update gitignore and finalize RMT cognitive load prompt setup
+* [33m526ae5f[m Ubah nama web jadi STATMAGIC dan pisahkan bank soal pretest, latihan, serta posttest secara unik
+* [33meca6f67[m Update sapaan nama tanpa kelas di beranda, ubah materi fokus jangkauan kuartil, interkuartil & simpangan kuartil
