@@ -394,7 +394,7 @@ const handleSendChat = async (e) => {
             <div className="max-w-md w-full rounded-3xl shadow-2xl p-8 border-4 text-center space-y-5 relative overflow-hidden backdrop-blur-sm transition-colors duration-500" style={{ backgroundColor: currentTheme.cardBg, borderColor: currentTheme.primary }}>
               
               <div className="relative w-24 h-24 mx-auto mt-2 flex items-center justify-center rounded-full shadow-inner border-4 bg-gradient-to-tr from-purple-200 to-indigo-200" style={{ borderColor: currentTheme.secondary }}>
-                <span className="text-5xl animate-bounce drop-shadow-md">ðŸ§‘â€ðŸŽ“</span>
+                <span className="text-5xl animate-bounce drop-shadow-md">🧑‍🎓</span>
               </div>
 
               <div>
